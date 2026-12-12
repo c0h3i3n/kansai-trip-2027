@@ -12,3 +12,128 @@
 @media print{.day-photo img{max-height:160px}.illustrated-day{grid-template-columns:minmax(0,1fr) 220px}}
 
 #airbnb>.day-photo{float:right;width:280px;margin:0 0 20px 30px}#airbnb:after{content:"";display:block;clear:both}@media(max-width:750px){#airbnb>.day-photo{float:none;width:100%;margin:0 0 22px}}
+
+/* Daily guide */
+html{scroll-padding-top:76px}
+.day{scroll-margin-top:0}
+.hero-copy{margin-top:49px}
+.hero .subtitle{margin-bottom:8px}
+#trip-clock{display:table;border-left:2px solid #d6b98d;margin:19px 0 18px;padding:2px 14px;background:#142e3e77;color:#f6e7c9;font-size:17px;font-weight:600;letter-spacing:1px}
+[hidden]{display:none!important}
+.nav-links{flex:1;justify-content:space-between;gap:10px;overflow:visible}
+.day-jump{display:flex;gap:12px;align-items:center}
+.day-jump a{white-space:nowrap;font-size:13px;text-decoration:none}
+.day.today{border-top:3px solid var(--teal)}
+.today .date:after{display:block;content:"今天";font-size:12px;font-weight:bold;color:#855225}
+.day-copy{min-width:0}
+.day-footer,.day-photo small,.day-photo figcaption>a,.check small,.footnote{font-size:12px}
+.map-links,.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.map-links a,.quick a,#refresh{font-size:13px;font-weight:500;line-height:1.6;display:inline-flex;align-items:center;justify-content:center;padding:9px 13px;text-decoration:none;border:1px solid #afc5c5;color:var(--teal);background:#fffefa;border-radius:6px}
+.quick a:first-child,.map-links a:hover,.quick a:hover,#refresh:hover{background:var(--teal);color:white;border-color:var(--teal)}
+.quick a:first-child:hover{background:#173b46}
+.day .pickup{font-size:12px;color:#745638}
+.works{margin:10px 0;padding:10px 13px;background:#f0e8d9;color:#70512f;border-left:3px solid #be965f}
+#snow{padding:32px 0 8px}
+.snow-header,.mountain{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.snow-header .eyebrow{color:var(--teal)}
+.snow-header h2{margin:0;font:600 30px/1.6 'Noto Serif TC',serif}
+#refresh{flex-shrink:0}
+#refresh:disabled{opacity:.65;cursor:wait}
+.weather,.story-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:15px}
+.weather article,.story-grid article{position:relative;background:#fffefa;border:1px solid var(--line);border-radius:9px;padding:20px 24px}
+.weather article:nth-child(2){background:linear-gradient(125deg,#163743f7,#225763de),url('winter.svg') center/cover;color:white;border:none}
+.weather h3{font-size:16px;margin:0}
+.weather strong{font-size:30px;line-height:1.6;font-weight:500;letter-spacing:-1px}
+.weather article span{font-size:13px;margin-left:12px}
+.weather p{font-size:13px;line-height:1.6;margin:3px 0 0}
+.weather article small{position:absolute;top:22px;right:21px;color:#e9dbba;font-size:11px}
+.weather details{grid-column:1/-1}
+.weather table{table-layout:fixed}
+.weather th,.weather td{text-align:center;width:auto;padding:6px 0}
+.weather td:nth-child(3){background:#e2ebe9}
+.weather-note{font-size:12px;margin:6px 0 16px;color:#51666e}
+.mountain{background:#e2ebe9;padding:20px 24px;gap:24px;border-radius:9px}
+.mountain h3{font-size:17px;margin:0 0 5px}
+.mountain p,.ski-guide p,.story-grid p{font-size:14px;line-height:1.85;margin:0}
+.quick{flex-shrink:0;margin:0}
+summary{font-weight:500;font-size:14px;color:var(--teal);cursor:pointer;line-height:1.7;padding:10px 0}
+summary:focus-visible{outline:2px solid var(--warm)}
+.ski-guide{padding:6px 0}
+.ski-guide p{margin-top:6px}
+.story-grid article{display:flex;flex-direction:column;padding:21px}
+.portrait{display:flex;gap:15px;align-items:center;margin-bottom:15px}
+.portrait img{width:82px;height:90px;object-fit:cover;object-position:center 35%;border-radius:42px 42px 4px 4px}
+.portrait img.nobunaga{object-position:center 61%}
+.portrait img.ieyasu{object-position:center 20%}
+.portrait span{font:16px Georgia,serif;letter-spacing:2px;color:#8a5b30}
+.portrait h3{margin:1px 0 0;font:600 22px 'Noto Serif TC',serif}
+.story-grid details{border-top:1px solid var(--line);margin:14px 0 10px}
+.story-grid details p{margin-bottom:10px;color:#785528}
+.story-grid article>a{font-size:13px;margin-top:auto;color:var(--teal);align-self:start}
+@media(max-width:940px){
+ .mountain{flex-direction:column;align-items:start;gap:14px}
+ .weather article,.story-grid article{padding:15px}
+ .weather article small{position:static}
+ .portrait img{width:65px;height:76px}
+ .portrait h3{font-size:19px}
+}
+@media(max-width:750px){
+ html{scroll-padding-top:101px}
+ .nav-links{gap:0;display:grid;grid-template-columns:repeat(8,1fr);margin:0 -7px;text-align:center}
+ .nav-links a{font-size:13px;padding:11px 0}
+ .day-jump a{padding:7px 3px}
+ .nav-inner select{font-size:14px;min-width:0;flex:1}
+ .hero{min-height:auto}
+ .hero-copy{margin-top:45px}
+ .hero .wrap{padding-bottom:36px}
+ .hero .actions{gap:7px}
+ .hero .button{padding:10px 12px}
+ .hero .tags{margin:16px 0}
+ .hero:before{background-image:linear-gradient(100deg,#0d232ddd,#0d232d55),url('winter.svg')}
+ #trip-clock{font-size:15px}
+ .day{display:block}
+ .date{display:flex;align-items:center;gap:8px;margin-bottom:11px;white-space:nowrap;border:none}
+ .date span{font-size:14px}
+ .day-top{flex-direction:row;flex-wrap:wrap;align-items:center}
+ .day h3{font-size:19px}
+ .day p,.day ul{font-size:15px}
+ .day-photo{max-width:none}
+ .day-photo figcaption{padding:11px 14px}
+ .map-links a,.quick a,#refresh{min-height:44px;padding:9px 11px}
+ .story-grid,.weather{grid-template-columns:1fr;gap:10px}
+ .weather article{display:grid;grid-template-columns:1fr auto auto;align-items:center;column-gap:12px;padding:11px 15px}
+ .weather article:nth-child(2){grid-row:1}
+ .weather h3{font-size:15px}
+ .weather strong{font-size:23px}
+ .weather article span{margin:0}
+ .weather article p{grid-column:1/-1}
+ .weather article small{position:absolute;top:auto;bottom:11px;right:15px}
+ .mountain{padding:16px}
+ .quick{width:100%;display:grid;grid-template-columns:1.2fr 1fr;gap:6px}
+ .quick a{font-size:13px;padding:8px 2px}
+ .snow-header .eyebrow{letter-spacing:1.5px;font-size:10px}
+ .snow-header h2{font-size:26px}
+ .portrait img{width:75px;height:82px}
+ .portrait h3{font-size:22px}
+ .story-grid article{padding:19px}
+ .back-top{bottom:10px;right:10px}
+ .footnote{padding-right:20px}
+}
+@media(max-width:400px){
+ .wrap{padding-left:16px;padding-right:16px}
+ .hero .button{padding:10px 9px;font-size:12px}
+ .hero h1{font-size:clamp(30px,10.5vw,40px)}
+ .hero .tag{padding:4px 9px}
+ .hero .subtitle{font-size:13px;letter-spacing:0}
+ .nav-links a{font-size:12px}
+ .day-top .eyebrow{letter-spacing:1px}
+ .weather article{column-gap:8px;padding:11px}
+ .weather article small{position:static;grid-column:1/-1}
+ .brand{letter-spacing:.4px}
+}
+@media(max-width:340px){.quick{grid-template-columns:1fr}}
+@media print{
+ #snow,.map-links,.pickup,.back-top,.quick,#trip-clock{display:none}
+ .story-grid{display:block}
+ .story-grid article{break-inside:avoid}
+}
