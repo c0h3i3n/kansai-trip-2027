@@ -137,3 +137,27 @@ summary:focus-visible{outline:2px solid var(--warm)}
  .story-grid{display:block}
  .story-grid article{break-inside:avoid}
 }
+
+/* Trip preparation and rail details */
+.prep-controls,.prep-group h3{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.prep-controls p{margin:0;font-size:13px;color:#52696d}
+#filter-checks{flex:none;border:1px solid var(--teal);color:var(--teal);background:transparent;border-radius:6px;min-height:44px;padding:6px 12px;font-size:13px}
+#filter-checks[aria-pressed=true]{background:var(--teal);color:white}
+.prep-group{margin-top:26px}
+.prep-group h3{background:#e4ece8;color:#234f58;border-left:3px solid var(--teal);font-size:16px;padding:9px 14px;margin:0}
+.prep-group h3 small{font-size:12px;letter-spacing:1px;font-weight:500}
+.check[hidden],.prep-group[hidden]{display:none}
+.check strong{font-size:15px;font-weight:600}
+.check small,.info p,.transport-grid p{font-size:14px;color:#50646b}
+.check:has(input:checked) strong{color:#52686b;text-decoration:none}
+#all-ready{color:var(--teal);margin-top:20px}
+.rail-note{border-left:3px solid var(--teal);background:#e5eee9;padding:12px 16px;margin:12px 0;color:#224f58}
+.rail-note strong{display:block;font-size:17px;font-variant-numeric:tabular-nums}
+.rail-note span{font-size:13px}
+.rail-note.plan{color:#724f2b;background:#f1e9da;border-color:#b68e55}
+.qr-guide{margin:24px 0;padding:20px;background:#fffefa;border:1px solid var(--line);border-radius:8px;font-size:14px}
+.qr-guide h3,.qr-guide ol{margin:0 0 10px}
+.qr-guide ol{padding-left:1.4em}
+.qr-guide li+li{margin-top:7px}
+#qr-guide,#west-qr,#rental{scroll-margin-top:14px}
+@media print{#filter-checks,.prep-controls{display:none}.check,.qr-guide,.info{break-inside:avoid}}
