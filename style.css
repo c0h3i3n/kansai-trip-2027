@@ -159,5 +159,5 @@ summary:focus-visible{outline:2px solid var(--warm)}
 .qr-guide h3,.qr-guide ol{margin:0 0 10px}
 .qr-guide ol{padding-left:1.4em}
 .qr-guide li+li{margin-top:7px}
-#qr-guide,#west-qr,#rental{scroll-margin-top:14px}
+#qr-guide,#west-qr,#rental,#esim{scroll-margin-top:14px}
 @media print{#filter-checks,.prep-controls{display:none}.check,.qr-guide,.info{break-inside:avoid}}

@@ -6,8 +6,9 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(state));return true;
 const $ = id=>document.getElementById(id);
 const fmt = n=>new Intl.NumberFormat('zh-TW',{maximumFractionDigits:0}).format(n);
 const valid = v=>typeof v==='string'&&v.trim()!==''&&Number.isFinite(Number(v))&&Number(v)>=0;
-function totals(){let jpy=0,twd=0,count=0,jpyCount=0;for(const k of ['flight','airbnb','mimaru','apa_twd','car','road','ski','train','food']){const v=state.budget[k];if(valid(v)){count++;if(k==='flight'||k==='apa_twd')twd+=Number(v);else{jpy+=Number(v);jpyCount++;}}}const r=Number(state.rate);return{jpy,twd,count,text:!count?'尚未填寫':(jpyCount===0||Number.isFinite(r)&&r>0)?'NT$ '+fmt(twd+jpy*(r||0)):'請填入換算匯率'};}
-function renderBudget(){const t=totals();if($('budget-total')){$('budget-total').textContent=t.text;$('budget-count').textContent=t.count+' / 9 項已填寫';$('currency-totals').textContent=t.count?'已填金額：JPY '+fmt(t.jpy)+' + TWD '+fmt(t.twd):'尚未填寫金額';}if($('home-total')){$('home-total').textContent=t.text;$('home-total-note').textContent=t.count?'JPY '+fmt(t.jpy)+' + TWD '+fmt(t.twd)+' · '+t.count+' / 9 項（含約數）':'不將未知金額視為 0 元';}}
+const budgetKeys = ['flight','airbnb','mimaru','apa_twd','car','esim_twd','road','ski','train','food'];
+function totals(){let jpy=0,twd=0,count=0,jpyCount=0;for(const k of budgetKeys){const v=state.budget[k];if(valid(v)){count++;if(k==='flight'||k.endsWith('_twd'))twd+=Number(v);else{jpy+=Number(v);jpyCount++;}}}const r=Number(state.rate);return{jpy,twd,count,text:!count?'尚未填寫':(jpyCount===0||Number.isFinite(r)&&r>0)?'NT$ '+fmt(twd+jpy*(r||0)):'請填入換算匯率'};}
+function renderBudget(){const t=totals();if($('budget-total')){$('budget-total').textContent=t.text;$('budget-count').textContent=t.count+' / '+budgetKeys.length+' 項已填寫';$('currency-totals').textContent=t.count?'已填金額：JPY '+fmt(t.jpy)+' + TWD '+fmt(t.twd):'尚未填寫金額';}if($('home-total')){$('home-total').textContent=t.text;$('home-total-note').textContent=t.count?'JPY '+fmt(t.jpy)+' + TWD '+fmt(t.twd)+' · '+t.count+' / '+budgetKeys.length+' 項（含約數）':'不將未知金額視為 0 元';}}
 const boxes=[...document.querySelectorAll('[data-check]')];
 const filterChecks = $('filter-checks');
 function renderChecks() {
